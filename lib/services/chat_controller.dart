@@ -62,8 +62,13 @@ class ChatController extends ChangeNotifier {
       totalOutputTokens += reply.outputTokens;
 
       _setStatus('한국어로 번역 중…');
-      final koreanReply = await translatePreservingCode(translator, reply.text, from: Lang.en, to: Lang.ko);
-      messages.add(ChatMessage(fromUser: false, korean: koreanReply, english: reply.text));
+      try {
+        final koreanReply = await translatePreservingCode(translator, reply.text, from: Lang.en, to: Lang.ko);
+        messages.add(ChatMessage(fromUser: false, korean: koreanReply, english: reply.text));
+      } catch (e) {
+        // Claude 답은 이미 받았고 대화 기록에도 들어갔다. 번역만 실패했으니 영어 답을 그대로 보여 준다.
+        messages.add(ChatMessage(fromUser: false, korean: '(한국어 번역 실패: $e)\n\n${reply.text}', english: reply.text, error: true));
+      }
     } catch (e) {
       // Drop a dangling user turn so the next request still alternates roles.
       if (_history.isNotEmpty && _history.last['role'] == 'user') _history.removeLast();
