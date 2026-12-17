@@ -14,8 +14,9 @@ class GoogleTranslator implements Translator {
   @override
   Future<String> translate(String text, {required Lang from, required Lang to}) async {
     final res = await _client.post(
-      Uri.https('translation.googleapis.com', '/language/translate/v2', {'key': apiKey}),
-      headers: {'Content-Type': 'application/json'},
+      // 키는 주소가 아닌 헤더로 (주소는 로그와 오류 메시지에 남기 쉽다)
+      Uri.https('translation.googleapis.com', '/language/translate/v2'),
+      headers: {'Content-Type': 'application/json', 'X-Goog-Api-Key': apiKey},
       body: jsonEncode({
         'q': text,
         'source': from.name,

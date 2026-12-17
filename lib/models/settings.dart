@@ -38,6 +38,17 @@ class AppSettings {
   String googleApiKey;
   String localServerUrl;
 
+  /// 설정 화면에서 고치는 동안 쓸 복사본 (저장 전에 뒤로 가면 원래 설정이 그대로 남게).
+  AppSettings copy() => AppSettings(
+        claudeApiKey: claudeApiKey,
+        claudeModel: claudeModel,
+        effort: effort,
+        translator: translator,
+        deeplApiKey: deeplApiKey,
+        googleApiKey: googleApiKey,
+        localServerUrl: localServerUrl,
+      );
+
   bool get isReady {
     if (claudeApiKey.isEmpty) return false;
     return switch (translator) {

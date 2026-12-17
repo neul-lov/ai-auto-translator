@@ -23,7 +23,7 @@ class _ChatScreenState extends State<ChatScreen> {
   void initState() {
     super.initState();
     _chat.addListener(_onChange);
-    if (!widget.settings.isReady) {
+    if (!_chat.settings.isReady) {
       WidgetsBinding.instance.addPostFrameCallback((_) => _openSettings());
     }
   }
@@ -48,16 +48,18 @@ class _ChatScreenState extends State<ChatScreen> {
 
   Future<void> _openSettings() async {
     final updated = await Navigator.of(context).push<AppSettings>(
-      MaterialPageRoute(builder: (_) => SettingsScreen(settings: widget.settings)),
+      MaterialPageRoute(builder: (_) => SettingsScreen(settings: _chat.settings)),
     );
     if (updated != null) _chat.settings = updated;
   }
 
   void _send() {
-    if (!widget.settings.isReady) {
+    if (!_chat.settings.isReady) {
       _openSettings();
       return;
     }
+    // 답을 기다리는 중에 Enter 를 누르면 보내지도 않고 입력만 지워지던 것을 막는다
+    if (_chat.busy) return;
     final text = _input.text;
     _input.clear();
     _chat.send(text);

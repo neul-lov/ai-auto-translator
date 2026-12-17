@@ -12,7 +12,7 @@ class SettingsScreen extends StatefulWidget {
 }
 
 class _SettingsScreenState extends State<SettingsScreen> {
-  late final AppSettings s = widget.settings;
+  late final AppSettings s = widget.settings.copy();
   late final _claudeKey = TextEditingController(text: s.claudeApiKey);
   late final _deeplKey = TextEditingController(text: s.deeplApiKey);
   late final _googleKey = TextEditingController(text: s.googleApiKey);
